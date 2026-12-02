@@ -195,6 +195,17 @@ section.block { padding-block: 96px; }
 .code-preview { display: inline-flex; gap: 6px; margin-top: 6px; }
 .code-preview i { font-style: normal; width: 30px; height: 38px; border-radius: 8px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; background: var(--surface); }
 
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .15s; }
+.faq details[open] { border-color: var(--line-strong); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 56px 18px 22px; font-weight: 600; font-size: 17px; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--faint); transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details > div { padding: 0 22px 18px; color: var(--muted); }
+.faq a { color: var(--accent); }
+
 /* Final CTA */
 .cta { background: var(--ink); color: var(--ink-fg); border-radius: 24px; padding: clamp(36px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; position: relative; overflow: hidden; }
 .cta::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--ink-line) 1px, transparent 1px); background-size: 100% 40px; mask-image: linear-gradient(90deg, transparent, #000 60%); pointer-events: none; }
@@ -223,6 +234,7 @@ section.block { padding-block: 96px; }
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
       <a href="/guide">Guide</a>
     </nav>
     <span class="spacer"></span>
@@ -397,6 +409,46 @@ section.block { padding-block: 96px; }
         <li><div><b>See every device</b><span>Check where you're logged in and sign out any device from Settings.</span></div></li>
         <li><div><b>Your data, your call</b><span>Download everything anytime, or delete your account for good.</span></div></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- FAQ: short, direct answers (also what search engines and AI assistants quote) -->
+  <section class="block faq-sec" id="faq" aria-labelledby="faqTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">Questions people ask</h2>
+      </div>
+      <div class="faq" id="faqList">
+        <details open>
+          <summary>What is Dayblock?</summary>
+          <div><p>Dayblock is a free AI day planner. You type everything you need to do in plain language, and it turns that into a timed schedule on a 24-hour drag-and-drop timeline, with priorities, durations and categories filled in for you.</p></div>
+        </details>
+        <details>
+          <summary>Is Dayblock free?</summary>
+          <div><p>Yes. Dayblock is free to use, with no ads. You only need an email address to create an account.</p></div>
+        </details>
+        <details>
+          <summary>How does the AI scheduling work?</summary>
+          <div><p>You write a brain dump such as “finish report 2 hrs, call dentist, standup at 9”. Dayblock's AI splits it into tasks, estimates how long each takes, sets priorities, and places them in free time during your working hours without double-booking. You can then drag, resize or tick off anything.</p></div>
+        </details>
+        <details>
+          <summary>Can I change my schedule by chatting?</summary>
+          <div><p>Yes. The built-in AI assistant reviews your day and makes changes from plain requests like “move gym to 7pm” or “push everything after lunch back 30 minutes”. Every change can be undone.</p></div>
+        </details>
+        <details>
+          <summary>How is Dayblock different from Google Calendar?</summary>
+          <div><p>Google Calendar records events you enter yourself. Dayblock plans your day for you: it estimates and schedules tasks from a single brain dump, warns you when a day is overloaded, and reschedules unfinished work with one click. It also supports repeating events and a week view.</p></div>
+        </details>
+        <details>
+          <summary>Does it work on my phone?</summary>
+          <div><p>Yes. Dayblock runs in any modern browser on phones, tablets and computers, and your plan syncs across every device you sign in on.</p></div>
+        </details>
+        <details>
+          <summary>Is my data private?</summary>
+          <div><p>Your plans are only accessible after you sign in with your password and a one-time code sent to your email. Dayblock has no ads or tracking and never sells your data. See the <a href="/privacy">Privacy Policy</a> for details.</p></div>
+        </details>
+      </div>
     </div>
   </section>
 

@@ -6,7 +6,8 @@
 //
 // Run: node scripts/build-pages.mjs
 
-import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, readdir, copyFile } from "node:fs/promises";
+import { applySeo, siteFiles } from "./seo.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -116,13 +117,25 @@ async function buildFull(cfg) {
     ["legal.html", "terms.html"],
     ["guide.html", "guide.html"],
   ];
+  // The public address used for canonical URLs, the sitemap and share previews.
+  let site = "";
+  try { site = JSON.parse(await readFile(path.join(root, "site.config.json"), "utf8")).url.replace(/\/+$/, ""); } catch {}
+  const seo = (html, file) => (site ? applySeo(html, file, site) : html);
+
   for (const [src, dest] of pages) {
     const html = await readFile(path.join(root, src), "utf8");
-    await writeFile(path.join(out, dest), withBackend(rewritePaths(html), src));
+    await writeFile(path.join(out, dest), seo(withBackend(rewritePaths(html), src), dest));
   }
   const planner = rewritePaths(await readFile(path.join(root, "index.html"), "utf8"));
   await writeFile(path.join(out, "planner.html"),
-    `<!doctype html><html lang="en"><head><meta charset="utf-8">${backendTags}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>${planner}</body></html>`);
+    seo(`<!doctype html><html lang="en"><head><meta charset="utf-8">${backendTags}<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>${planner}</body></html>`, "planner.html"));
+
+  // Icons, share image, and crawler files.
+  for (const f of await readdir(path.join(root, "public"))) await copyFile(path.join(root, "public", f), path.join(out, f));
+  if (site) {
+    const files = siteFiles(site, { landingHtml: await readFile(path.join(root, "landing.html"), "utf8"), guideHtml: await readFile(path.join(root, "guide.html"), "utf8") });
+    for (const [name, body] of Object.entries(files)) await writeFile(path.join(out, name), body);
+  }
   await writeFile(path.join(out, "supabase-backend.js"), await readFile(path.join(root, "web", "supabase-backend.js"), "utf8"));
   await writeFile(path.join(out, ".nojekyll"), "");
 
